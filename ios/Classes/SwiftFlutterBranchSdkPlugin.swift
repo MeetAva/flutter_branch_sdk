@@ -64,7 +64,7 @@ public class SwiftFlutterBranchSdkPlugin: NSObject, FlutterPlugin, FlutterStream
 
         Branch.getInstance().initSession(launchOptions: launchOptions) { (params, error) in
             if error == nil {
-                print("Branch InitSession params: \(String(describing: params as? [String: Any]))")
+                print("Branch session initialized")
                 guard let _ = self.eventSink else {
                     self.initialParams = params as? [String: Any]
                     return
@@ -72,7 +72,7 @@ public class SwiftFlutterBranchSdkPlugin: NSObject, FlutterPlugin, FlutterStream
                 self.eventSink!(params as? [String: Any])
             } else {
                 let err = (error! as NSError)
-                print("Branch InitSession error: \(err.localizedDescription)")
+                print("Branch session initialization failed (code: \(err.code))")
                 guard let _ = self.eventSink else {
                     self.initialError = err
                     return
@@ -295,7 +295,7 @@ public class SwiftFlutterBranchSdkPlugin: NSObject, FlutterPlugin, FlutterStream
         let response : NSMutableDictionary! = [:]
         buo?.getShortUrl(with: lp!) { (url, error) in
             if ((error == nil && url != nil) || (error != nil && url != nil)) {
-                NSLog("getShortUrl: %@", url!)
+                NSLog("Branch short link created")
                 response["success"] = NSNumber(value: true)
                 response["url"] = url!
             } else {
@@ -507,7 +507,7 @@ public class SwiftFlutterBranchSdkPlugin: NSObject, FlutterPlugin, FlutterStream
                 response["success"] = NSNumber(value: true)
                 response["data"] = data
             } else {
-                print("Failed to lastAttributedTouchData: \(String(describing: error))")
+                print("Branch attributed touch data request failed")
                 let err = (error! as NSError)
                 response["success"] = NSNumber(value: false)
                 response["errorCode"] = String(err.code)
