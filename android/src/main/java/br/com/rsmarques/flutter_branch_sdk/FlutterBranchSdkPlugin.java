@@ -353,12 +353,12 @@ public class FlutterBranchSdkPlugin implements FlutterPlugin, MethodCallHandler,
                 public void onInitFinished(JSONObject params, BranchError error) {
                     LogUtils.debug(DEBUG_NAME, "triggered onInitFinished");
                     if (error == null) {
-                        LogUtils.debug(DEBUG_NAME, "BranchReferralInitListener - params: " + params.toString());
+                        LogUtils.debug(DEBUG_NAME, "Branch session initialized");
 
                         try {
                             sessionParams = branchSdkHelper.paramsToMap(params);
                         } catch (JSONException e) {
-                            LogUtils.debug(DEBUG_NAME, "BranchReferralInitListener - error to Map: " + e.getLocalizedMessage());
+                            LogUtils.debug(DEBUG_NAME, "Branch session parameters could not be decoded");
                             return;
                         }
                         if (eventSink != null) {
@@ -366,7 +366,7 @@ public class FlutterBranchSdkPlugin implements FlutterPlugin, MethodCallHandler,
                             sessionParams = null;
                         }
                     } else {
-                        LogUtils.debug(DEBUG_NAME, "BranchReferralInitListener - error: " + error);
+                        LogUtils.debug(DEBUG_NAME, "Branch session initialization failed (code: " + error.getErrorCode() + ")");
                         if (eventSink != null) {
                             eventSink.error(String.valueOf(error.getErrorCode()), error.getMessage(), null);
                             initialError = null;
@@ -467,7 +467,7 @@ public class FlutterBranchSdkPlugin implements FlutterPlugin, MethodCallHandler,
             public void onLinkCreate(String url, BranchError error) {
 
                 if ((error == null && url != null) || (error != null && url != null)) {
-                    LogUtils.debug(DEBUG_NAME, "Branch link to share: " + url);
+                    LogUtils.debug(DEBUG_NAME, "Branch short link created");
                     response.put("success", true);
                     response.put("url", url);
                 } else {
@@ -498,7 +498,7 @@ public class FlutterBranchSdkPlugin implements FlutterPlugin, MethodCallHandler,
                         @Override
                         public void onLinkShareResponse(String sharedLink, BranchError error) {
                             if (error == null) {
-                                LogUtils.debug(DEBUG_NAME, "Branch link share: " + sharedLink);
+                                LogUtils.debug(DEBUG_NAME, "Branch link shared");
                                 response.put("success", Boolean.TRUE);
                                 response.put("url", sharedLink);
                             } else {
@@ -535,7 +535,7 @@ public class FlutterBranchSdkPlugin implements FlutterPlugin, MethodCallHandler,
                         @Override
                         public void onLinkShareResponse(String sharedLink, String sharedChannel, BranchError error) {
                             if (error == null) {
-                                LogUtils.debug(DEBUG_NAME, "Branch link share: " + sharedLink);
+                                LogUtils.debug(DEBUG_NAME, "Branch link shared");
                                 response.put("success", Boolean.TRUE);
                                 response.put("url", sharedLink);
                             } else {
